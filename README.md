@@ -79,7 +79,7 @@ The scores below are evaluated on the final dataset with all the final set featu
 
 Random Forest and XGBoost both perform similarly and better than the other two models.
 
-![MdAPE](https://github.com/kylevalibia/IDX-Exchange-Data-Science/blob/main/MdAPE%20model%20comparison.png)
+![MdAPE](https://github.com/kylevalibia/IDX-Exchange-Data-Science/blob/main/streamlitapp/MdAPE%20model%20comparison.png)
 
 
 ## Instructions to Launch the App
