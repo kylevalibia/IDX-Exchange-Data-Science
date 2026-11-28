@@ -8,38 +8,60 @@ Here are the main takeaways from this project:
 - Progressed through a predictive model series, obtaining a final $R^2$ of **0.8874** using XGBoost and an MdAPE of **8.53%**.
 - Presented [slide deck]() summarizing data, methods, models, and final evaluation.
 - Created a web-app using Streamlit that takes user input and prints a predicted price along with a rough error range .
-> The MdAPE obtained from the streamlit app is NOT the headlined researched MdAPE.
-> Instructions to launch the app are at the bottom of the page.
+> The MdAPE obtained from the Streamlit app is NOT the headlined researched MdAPE. Instructions to launch the app are at the bottom of the page.
 
 
 ## Overview
-This project encompasses the work I have done during my time at IDX Exchange's 12-week internship program that spanned from September to December. The goal of this project was to **develop regression models for California property prices** based on real-world data obtained from the California Regional Multiple Listing Service (CRMLS).
+This project encompasses the work I have done during my time at IDX Exchange's 12-week internship program that spanned from September to December. The goal of this project was to **develop regression models for California property prices** based on real-world data obtained from the California Regional Multiple Listing Service (CRMLS). The data set consists of 14 months of real transactional history spanning from 2025/02 - 2026/04.
 
 ### Preprocessing
-The timeframes the data came from in this project spans from 2025/02 - 2026/04. After combining 14 months of datasets into one large dataset, preprocessing naturally comes after. This included imputing medians, removing strange outliers, and examining the overall data quality of the dataset. 
+After combining 14 months of datasets into one large dataset, preprocessing naturally comes after. This included imputing medians, removing strange outliers, and examining the overall data quality of the dataset.
 
-learned that one hot encoding city column was incredibly expensive yet granular
-
-
+The following data entries were removed:
+- Entries with 0 `LivingArea` and 0 `Bathrooms`. Many of the entries with one column of 0 had many other values with 0.
+- Entries with a `ClosePrice > 1000` and `LivingArea > 150`.
+- Entries with a `CloseDate` preceding a `ListingContractDate`.
+The amount of entries removed was about 1.207% of the total dataset
 
 #### Train/Test Split
 I used a chronological train/test split, where 2025/02 - 2026/02 was used as my training set, 2026/03 was my validation set, and 2026/04 was my test set. Naturally, all tuning was performed on the validation set and the test set was touched once at the end of my research.
+
+Using the training set, I calculated the 0.5th percentile and 99.5th percentile of the `ClosePrice` and removed entries outside of this boundary. The column `LotSizeSquareFeet` contained a sizable chunk of entries with missing columns. With that, I imputed the medians first on the city level then on the global level as a fallback using the training set's data. The rest of the missing data was removed. All removed entries amounted to about 1.16% of the training data.
+
+The same process is applied to the test/validation sets using the training set's medians/percentiles. This amounted to about 1.783% removed.
+
+
+### Feature Engineering
+
+The first engineered feature involved creating a new column `CityPriceLevel`. Instead of one hot encoding every city (which is what I did originally), I calculated a scale at which the lower priced cities receive a lower number while higher priced cities receive a higher number. With this, I added columns multiplying this number with the living area and lot size. 
+
+Some other engineered features included the property's age at sale, bed/bath ratio, multiplying $Lat^2$ and $Lon^2$, and creating a geographic school district layer that works similarly with the city price level. 
+
 
 ### Models Used
 The regression models used were in the order that follows:
 
 #### Linear Regression
-The first model was used to evaluate the very first feature set
-hard to capture lat/lon
+The first model was used to evaluate the very first feature set. Capturing location features such as latitude and longitude is difficult with this model.
 
 #### Decision Tree
-The second model
+Better captured the relationship between location and price, resulting in a much higher $R^2$.
+Parameters tested and tuned:
+- Depth
+- Leaf
 
 #### Random Forest
-The third model
+Random Forest performed the best of the prior two, but struggled with a long run time when fitting.
+Parameters tested and tuned:
+- Depth
+- Leaf
 
 #### XGBoost
 The fourth model
+Parameters tested and tuned:
+- Depth
+- Learning Rate
+- n_estimators
 
 ### Results
 
@@ -52,6 +74,8 @@ The scores below are evaluated on the final dataset with all the final set featu
 | Decision Tree    | 0.8219 | 10.6%  | $403754.57 | $205603.37 |
 | Random Forest    | 0.8725 | 8.34%  | $341737.84	| $166830.60 |
 | XGBoost          | 0.8874 | 8.53%  | $321173.05 | $161964.12 |
+
+
 
 ## Instructions to Launch the App
 
