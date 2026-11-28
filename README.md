@@ -84,6 +84,30 @@ Random Forest and XGBoost both perform similarly and better than the other two m
 
 ## Instructions to Launch the App
 
+Ensure Python version [3.11 to 3.15](https://www.python.org/downloads/) is installed on your device.
 
+Download [app.py](../blob/main/app.py) and [streamlitmodel.joblib](blob/main/streamlitmodel.joblib)
 
+Type in your terminal:
+```
+python -m venv .venv
+```
+Activate your virtual environment.
+```
+# Windows command prompt
+.venv\Scripts\activate.bat
 
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS and Linux
+source .venv/bin/activate
+```
+Install Streamlit.
+```
+pip install streamlit
+```
+Run the Streamlit app.
+```
+streamlit run app.py
+```
