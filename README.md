@@ -6,7 +6,7 @@ IDX Exchange Data Science Fall 2026 internship project. Predicting California pr
 Here are the main takeaways from this project:
 - Cleaned 14 months of data and performed basic exploratory data analysis to determine key factors that drive a home's evaluation.
 - Progressed through a predictive model series, obtaining a final $R^2$ of **0.8874** using XGBoost and an MdAPE of **8.53%**.
-- Presented [slide deck]() summarizing data, methods, models, and final evaluation.
+- Present slide deck summarizing data, methods, models, and final evaluation.
 - Created a web-app using Streamlit that takes user input and prints a predicted price along with a rough error range .
 > The MdAPE obtained from the Streamlit app is NOT the headlined researched MdAPE. Instructions to launch the app are at the bottom of the page.
 
@@ -75,6 +75,11 @@ The scores below are evaluated on the final dataset with all the final set featu
 | Random Forest    | 0.8725 | 8.34%  | $341737.84	| $166830.60 |
 | XGBoost          | 0.8874 | 8.53%  | $321173.05 | $161964.12 |
 
+#### MdAPE Across Price Bands
+
+Random Forest and XGBoost both perform similarly and better than the other two models.
+
+![MdAPE](https://github.com/kylevalibia/IDX-Exchange-Data-Science/blob/main/MdAPE%20model%20comparison.png)
 
 
 ## Instructions to Launch the App
